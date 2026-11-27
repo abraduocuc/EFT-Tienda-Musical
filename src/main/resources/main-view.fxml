@@ -179,6 +179,10 @@
         <Label text="Productos registrados"
                styleClass="seccion"/>
 
+        <TextField fx:id="txtBuscar"
+                   promptText="Buscar por código, álbum o artista..."
+                   prefHeight="35"/>
+
         <TableView fx:id="tablaProductos"
                    VBox.vgrow="ALWAYS">
 

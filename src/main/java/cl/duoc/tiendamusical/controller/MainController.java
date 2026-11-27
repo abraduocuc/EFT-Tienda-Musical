@@ -1,4 +1,3 @@
-
 package cl.duoc.tiendamusical.controller;
 
 import javafx.fxml.FXML;
@@ -6,6 +5,10 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
 
 import cl.duoc.tiendamusical.model.*;
 import cl.duoc.tiendamusical.repository.ProductoRepository;
@@ -22,6 +25,7 @@ public class MainController {
     @FXML private TextField txtAnio;
     @FXML private TextField txtPrecio;
     @FXML private TextField txtCanciones;
+    @FXML private TextField txtBuscar;
 
     @FXML private ComboBox<String> cmbTipo;
     @FXML private ComboBox<String> cmbProveedor;
@@ -50,6 +54,9 @@ public class MainController {
 
     private final ProductoRepository repository =
             new ProductoRepositoryImpl();
+
+    private final ObservableList<ProductoMusical> productos =
+            FXCollections.observableArrayList();
 
     @FXML
     public void initialize() {
@@ -115,7 +122,7 @@ public class MainController {
                         datos.getValue().getProveedor().getNombre()));
 
         btnConfigurar();
-
+        configurarBuscador();
         cargarTabla();
     }
 
@@ -164,6 +171,14 @@ public class MainController {
                 return;
             }
 
+            for (ProductoMusical existente : productos) {
+
+                if (existente.getCodigo().equalsIgnoreCase(codigo)) {
+                    mensaje("El código ya está registrado");
+                    return;
+                }
+            }
+
             Proveedor proveedor = new Proveedor();
 
             proveedor.setCodigo(cmbProveedor.getValue());
@@ -173,7 +188,7 @@ public class MainController {
 
             ProductoMusical producto;
 
-            if (cmbTipo.getValue().equals("Vinilo")) {
+            if ("Vinilo".equals(cmbTipo.getValue())) {
 
                 if (cmbTamanio.getValue() == null
                         || cmbVelocidad.getValue() == null) {
@@ -229,7 +244,41 @@ public class MainController {
 
     private void cargarTabla() {
 
-        tablaProductos.getItems().setAll(repository.listar());
+        productos.setAll(repository.listar());
+    }
+
+    private void configurarBuscador() {
+
+        FilteredList<ProductoMusical> filtrados =
+                new FilteredList<>(productos, p -> true);
+
+        txtBuscar.textProperty().addListener(
+                (observable, anterior, nuevo) -> {
+
+                    String texto = nuevo.trim().toLowerCase(Locale.ROOT);
+
+                    filtrados.setPredicate(producto ->
+
+                            producto.getCodigo()
+                                    .toLowerCase(Locale.ROOT)
+                                    .contains(texto)
+
+                                    || producto.getNombreAlbum()
+                                    .toLowerCase(Locale.ROOT)
+                                    .contains(texto)
+
+                                    || producto.getArtista()
+                                    .toLowerCase(Locale.ROOT)
+                                    .contains(texto));
+                });
+
+        SortedList<ProductoMusical> ordenados =
+                new SortedList<>(filtrados);
+
+        ordenados.comparatorProperty().bind(
+                tablaProductos.comparatorProperty());
+
+        tablaProductos.setItems(ordenados);
     }
 
     private void eliminar() {
@@ -252,7 +301,7 @@ public class MainController {
 
         } catch (Exception e) {
 
-            mensaje("No se pudo eliminar el producto");
+            mensaje("No se pudo eliminar: " + e.getMessage());
         }
     }
 
@@ -284,8 +333,7 @@ public class MainController {
 
         } catch (Exception e) {
 
-            mensaje("Cambio de estado no válido. "
-                    + "Debe seguir el orden: Disponible, Reservado y Vendido");
+            mensaje("No se pudo cambiar el estado: " + e.getMessage());
         }
     }
 
@@ -298,6 +346,7 @@ public class MainController {
         txtAnio.clear();
         txtPrecio.clear();
         txtCanciones.clear();
+        txtBuscar.clear();
 
         cmbTipo.setValue(null);
         cmbProveedor.setValue(null);
