@@ -50,7 +50,7 @@
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.8</version>
                 <configuration>
-                    <mainClass>cl.duoc.escuela.App</mainClass>
+                    <mainClass>cl.duoc.tiendamusical.App</mainClass>
                 </configuration>
             </plugin>
         </plugins>

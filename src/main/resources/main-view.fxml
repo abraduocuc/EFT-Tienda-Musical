@@ -1,0 +1,224 @@
+
+
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.tiendamusical.controller.MainController"
+      stylesheets="@estilos.css"
+      prefWidth="1200" prefHeight="800"
+      spacing="15">
+
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+    <!-- ENCABEZADO -->
+    <VBox alignment="CENTER" styleClass="cabecera">
+        <Label text="♫ Almas Musicales"
+               styleClass="titulo"/>
+        <Label text="Tienda de Vinilos y CD"
+               styleClass="subtitulo"/>
+    </VBox>
+
+    <HBox spacing="15">
+
+        <!-- INFORMACION GENERAL -->
+        <VBox spacing="10" HBox.hgrow="ALWAYS"
+              styleClass="panel">
+
+            <Label text="Información general"
+                   styleClass="seccion"/>
+
+            <GridPane hgap="15" vgap="10">
+
+                <Label text="Código:"
+                       GridPane.rowIndex="0"/>
+                <TextField fx:id="txtCodigo"
+                           promptText="Ej: CDS-0001"
+                           GridPane.columnIndex="1"
+                           GridPane.rowIndex="0"/>
+
+                <Label text="Nombre del álbum:"
+                       GridPane.rowIndex="1"/>
+                <TextField fx:id="txtAlbum"
+                           promptText="Ej: Thriller"
+                           GridPane.columnIndex="1"
+                           GridPane.rowIndex="1"/>
+
+                <Label text="Artista:"
+                       GridPane.rowIndex="2"/>
+                <TextField fx:id="txtArtista"
+                           promptText="Ej: Michael Jackson"
+                           GridPane.columnIndex="1"
+                           GridPane.rowIndex="2"/>
+
+                <Label text="Género musical:"
+                       GridPane.rowIndex="3"/>
+                <TextField fx:id="txtGenero"
+                           promptText="Ej: Pop"
+                           GridPane.columnIndex="1"
+                           GridPane.rowIndex="3"/>
+
+                <Label text="Año de lanzamiento:"
+                       GridPane.rowIndex="4"/>
+                <TextField fx:id="txtAnio"
+                           promptText="Ej: 1982"
+                           GridPane.columnIndex="1"
+                           GridPane.rowIndex="4"/>
+
+                <Label text="Precio base:"
+                       GridPane.rowIndex="5"/>
+                <TextField fx:id="txtPrecio"
+                           promptText="Ej: 10000"
+                           GridPane.columnIndex="1"
+                           GridPane.rowIndex="5"/>
+
+                <Label text="Proveedor:"
+                       GridPane.rowIndex="6"/>
+                <ComboBox fx:id="cmbProveedor"
+                          promptText="Seleccione proveedor"
+                          prefWidth="220"
+                          GridPane.columnIndex="1"
+                          GridPane.rowIndex="6"/>
+
+            </GridPane>
+        </VBox>
+
+        <!-- TIPO DE PRODUCTO -->
+        <VBox spacing="15" HBox.hgrow="ALWAYS"
+              styleClass="panel">
+
+            <Label text="Tipo de producto"
+                   styleClass="seccion"/>
+
+            <ComboBox fx:id="cmbTipo"
+                      promptText="Seleccione: Vinilo o CD"
+                      prefWidth="220"/>
+
+            <HBox spacing="15">
+
+                <!-- VINILO -->
+                <VBox spacing="10"
+                      HBox.hgrow="ALWAYS"
+                      styleClass="panel">
+
+                    <Label text="Vinilo"
+                           styleClass="seccion"/>
+
+                    <Label text="Tamaño (pulgadas)"/>
+                    <ComboBox fx:id="cmbTamanio"
+                              promptText="Ej: 12 pulgadas"
+                              prefWidth="180"/>
+
+                    <Label text="Velocidad (RPM)"/>
+                    <ComboBox fx:id="cmbVelocidad"
+                              promptText="Ej: 33 RPM"
+                              prefWidth="180"/>
+
+                </VBox>
+
+                <!-- CD -->
+                <VBox spacing="10"
+                      HBox.hgrow="ALWAYS"
+                      styleClass="panel">
+
+                    <Label text="CD"
+                           styleClass="seccion"/>
+
+                    <Label text="Cantidad de canciones"/>
+                    <TextField fx:id="txtCanciones"
+                               promptText="Ej: 12 canciones"
+                               prefWidth="180"/>
+
+                    <CheckBox fx:id="chkDeluxe"
+                              text="Edición Deluxe"/>
+
+                </VBox>
+
+            </HBox>
+
+            <Label text="Estado del producto"/>
+
+            <ComboBox fx:id="cmbEstado"
+                      promptText="Seleccione estado"
+                      prefWidth="220"/>
+
+        </VBox>
+
+    </HBox>
+
+    <!-- BOTONES -->
+    <HBox spacing="20" alignment="CENTER">
+
+        <Button fx:id="btnRegistrar"
+                text="Registrar"
+                styleClass="registrar"/>
+
+        <Button fx:id="btnActualizar"
+                text="Cambiar estado"
+                styleClass="actualizar"/>
+
+        <Button fx:id="btnEliminar"
+                text="Eliminar"
+                styleClass="eliminar"/>
+
+        <Button fx:id="btnLimpiar"
+                text="Limpiar"
+                styleClass="limpiar"/>
+
+    </HBox>
+
+    <!-- TABLA -->
+    <VBox spacing="10" styleClass="panel"
+          VBox.vgrow="ALWAYS">
+
+        <Label text="Productos registrados"
+               styleClass="seccion"/>
+
+        <TableView fx:id="tablaProductos"
+                   VBox.vgrow="ALWAYS">
+
+            <columns>
+
+                <TableColumn fx:id="colCodigo"
+                             text="Código" prefWidth="100"/>
+
+                <TableColumn fx:id="colAlbum"
+                             text="Álbum" prefWidth="170"/>
+
+                <TableColumn fx:id="colArtista"
+                             text="Artista" prefWidth="160"/>
+
+                <TableColumn fx:id="colGenero"
+                             text="Género" prefWidth="100"/>
+
+                <TableColumn fx:id="colAnio"
+                             text="Año" prefWidth="70"/>
+
+                <TableColumn fx:id="colPrecio"
+                             text="Precio final" prefWidth="120"/>
+
+                <TableColumn fx:id="colTipo"
+                             text="Tipo" prefWidth="90"/>
+
+                <TableColumn fx:id="colEstado"
+                             text="Estado" prefWidth="110"/>
+
+                <TableColumn fx:id="colProveedor"
+                             text="Proveedor" prefWidth="180"/>
+
+            </columns>
+
+            <placeholder>
+                <Label text="No hay productos registrados"/>
+            </placeholder>
+
+        </TableView>
+
+    </VBox>
+
+</VBox>
